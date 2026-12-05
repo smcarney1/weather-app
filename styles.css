@@ -1,0 +1,200 @@
+/* ============================================================
+   SnowCast styles
+   Design: dark "alpine night" theme, ice-blue accent, iOS system font.
+   Sized for iPhone 13 (390 x 844 pt) but fluid for any phone.
+   ============================================================ */
+
+:root {
+  --bg: #0b1220;
+  --card: #141d2f;
+  --card-2: #1b263b;
+  --line: #24314a;
+  --text: #e8eef8;
+  --muted: #8b9ab3;
+  --accent: #7cc4ff;       /* ice blue */
+  --snow: #cfe8ff;
+  --warm: #ffb86b;
+  --cold: #7cc4ff;
+  --danger: #ff6b6b;
+  --star: #ffd166;
+  --radius: 16px;
+  /* iPhone notch + home-indicator padding */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-size: 16px;
+  overscroll-behavior: none;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: calc(var(--safe-top) + 10px) 18px 10px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  background: linear-gradient(var(--bg) 70%, rgba(11,18,32,0.85));
+  backdrop-filter: blur(10px);
+}
+.topbar h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 2px; min-height: 16px; }
+.icon-btn {
+  background: var(--card-2); color: var(--accent); border: none;
+  width: 38px; height: 38px; border-radius: 50%; font-size: 20px;
+}
+.icon-btn.spinning { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.demo-banner {
+  position: fixed; top: calc(var(--safe-top) + 24px); right: 64px;
+  z-index: 1001; background: var(--warm); color: #2a1600; font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+}
+.leaflet-control-layers { background: var(--card) !important; color: var(--text); border: 1px solid var(--line) !important; }
+
+/* ---------- Main scroll area ---------- */
+main { height: 100%; }
+.tab {
+  display: none;
+  height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: calc(var(--safe-top) + 84px) 14px calc(var(--safe-bottom) + 90px);
+}
+.tab.active { display: block; }
+#tab-map { padding: 0; }
+#map { position: absolute; inset: 0; top: calc(var(--safe-top) + 74px); bottom: calc(var(--safe-bottom) + 64px); }
+
+/* ---------- Bottom tab bar (iOS style) ---------- */
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; justify-content: space-around;
+  padding: 6px 0 calc(var(--safe-bottom) + 4px);
+  background: rgba(15,22,38,0.92); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+.tabbar button {
+  background: none; border: none; color: var(--muted);
+  font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 25%; padding: 4px 0;
+}
+.tabbar button span { font-size: 22px; line-height: 24px; }
+.tabbar button.active { color: var(--accent); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 14px 16px; margin-bottom: 12px;
+}
+.card h2 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--muted); margin: 0 0 10px; font-weight: 600;
+}
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* ---------- Hero (current conditions) ---------- */
+.hero { text-align: center; padding: 18px 16px 20px; background:
+  radial-gradient(120% 90% at 50% 0%, #1f3557 0%, var(--card) 70%); }
+.hero .place { font-size: 17px; font-weight: 600; }
+.hero .temp { font-size: 76px; font-weight: 200; line-height: 1; margin: 6px 0 2px; }
+.hero .cond { font-size: 18px; }
+.hero .hilo { color: var(--muted); margin-top: 4px; }
+
+/* ---------- Alerts ---------- */
+.alert {
+  background: #3a1620; border: 1px solid #6b2433; border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 12px;
+}
+.alert b { color: var(--danger); }
+.alert details summary { cursor: pointer; list-style: none; }
+.alert p { white-space: pre-wrap; font-size: 13px; color: #f3c9cf; }
+
+/* ---------- Hourly strip ---------- */
+.hourly { display: flex; overflow-x: auto; gap: 14px; padding-bottom: 4px; scrollbar-width: none; }
+.hourly::-webkit-scrollbar { display: none; }
+.hour { flex: 0 0 auto; text-align: center; min-width: 44px; }
+.hour .h { font-size: 13px; color: var(--muted); }
+.hour .i { font-size: 22px; margin: 4px 0; }
+.hour .t { font-weight: 600; }
+.hour .p { font-size: 11px; color: var(--accent); min-height: 14px; }
+
+/* ---------- 7-day list ---------- */
+.day { display: grid; grid-template-columns: 62px 30px 1fr; align-items: center;
+  gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); }
+.day:first-of-type { border-top: none; }
+.day .dname { font-weight: 600; }
+.day .dicon { font-size: 22px; text-align: center; }
+.day .dtext { font-size: 14px; }
+.day .temps { float: right; font-weight: 600; }
+.day .temps .lo { color: var(--muted); margin-left: 6px; }
+.day .pop { color: var(--accent); font-size: 12px; }
+.day details summary { list-style: none; cursor: pointer; }
+.day details p { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.snowtag { display: inline-block; background: #1d3b5c; color: var(--snow);
+  font-size: 12px; padding: 1px 7px; border-radius: 999px; margin-top: 3px; }
+
+/* ---------- Snow station cards ---------- */
+.station { position: relative; }
+.station .top { display: flex; justify-content: space-between; align-items: baseline; }
+.station .name { font-size: 18px; font-weight: 600; }
+.station .elev { font-size: 12px; color: var(--muted); }
+.station .temp-now { font-size: 28px; font-weight: 300; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.stat { background: var(--card-2); border-radius: 10px; padding: 7px 4px; text-align: center; }
+.stat .v { font-size: 18px; font-weight: 600; }
+.stat .l { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.up { color: var(--snow); }
+.down { color: var(--muted); }
+.spark { width: 100%; height: 46px; margin-top: 10px; display: block; }
+.updated { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+.empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+.empty .big { font-size: 46px; }
+.btn {
+  background: var(--accent); color: #04233d; border: none; border-radius: 12px;
+  padding: 11px 16px; font-size: 16px; font-weight: 600; width: 100%;
+}
+.btn.secondary { background: var(--card-2); color: var(--text); }
+.btn.small-btn { width: auto; padding: 7px 12px; font-size: 14px; }
+.error { background: #2b1a1a; color: #ffc9c9; border-radius: 12px; padding: 12px; font-size: 14px; margin-bottom: 12px; }
+
+/* ---------- Settings ---------- */
+label.field { display: block; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+label.field input {
+  display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
+  background: var(--card-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; font-size: 16px; /* 16px stops iOS zooming on focus */
+}
+.row { display: flex; gap: 8px; }
+.fav-row { display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-top: 1px solid var(--line); }
+.fav-row:first-of-type { border-top: none; }
+
+/* ---------- Bottom sheet ---------- */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2000; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2001;
+  max-height: 86vh; overflow-y: auto;
+  background: var(--bg); border-radius: 22px 22px 0 0;
+  padding: 8px 14px calc(var(--safe-bottom) + 20px);
+  transform: translateY(105%); transition: transform 0.28s ease;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+}
+.sheet.open { transform: translateY(0); }
+.sheet-grabber { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 12px; }
+.sheet h3 { margin: 0 0 2px; font-size: 22px; }
+
+/* ---------- Leaflet tweaks for dark theme ---------- */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--text); }
+.leaflet-popup-content { margin: 12px 14px; font-size: 14px; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-control-attribution { font-size: 9px; }
+.map-locate {
+  position: absolute; right: 12px; bottom: 16px; z-index: 900;
+  background: var(--card); color: var(--accent); border: 1px solid var(--line);
+  width: 44px; height: 44px; border-radius: 50%; font-size: 22px;
+}

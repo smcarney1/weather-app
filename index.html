@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover lets the app draw under the iPhone 13 notch; we pad with safe-area insets in CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SnowCast</title>
+
+  <!-- These tags make "Add to Home Screen" open the app full-screen, like a native app -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SnowCast">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1 id="screen-title">Forecast</h1>
+      <div id="screen-sub" class="sub"></div>
+    </div>
+    <button id="refresh-btn" class="icon-btn" aria-label="Refresh">⟳</button>
+  </header>
+
+  <div id="demo-banner" class="demo-banner" hidden>DEMO DATA</div>
+
+  <main>
+    <!-- Each tab is a <section>; app.js shows one at a time -->
+    <section id="tab-forecast" class="tab active"></section>
+    <section id="tab-snow" class="tab"></section>
+    <section id="tab-map" class="tab">
+      <div id="map"></div>
+    </section>
+    <section id="tab-settings" class="tab"></section>
+  </main>
+
+  <!-- Bottom sheet used for station details -->
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+  <div id="sheet" class="sheet" aria-hidden="true">
+    <div class="sheet-grabber"></div>
+    <div id="sheet-body"></div>
+  </div>
+
+  <nav class="tabbar">
+    <button data-tab="forecast" class="active"><span>☀︎</span>Forecast</button>
+    <button data-tab="snow"><span>❄︎</span>Snow</button>
+    <button data-tab="map"><span>⌖</span>Map</button>
+    <button data-tab="settings"><span>⚙︎</span>Settings</button>
+  </nav>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
